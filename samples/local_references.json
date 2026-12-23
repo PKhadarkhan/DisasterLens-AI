@@ -1,0 +1,5 @@
+{
+  "cyclone": {"Bheemili":true,"Rushikonda":true,"MVP Colony":false,"Gajuwaka":false,"Madhurawada":true,"Simhachalam":false},
+  "flood": {"Gajuwaka":true,"Dwaraka Nagar":true,"MVP Colony":false,"Madhurawada":false,"Bheemili":false},
+  "landslide": {"Simhachalam":true,"Madhurawada":true,"Rushikonda":false,"Gajuwaka":false}
+}

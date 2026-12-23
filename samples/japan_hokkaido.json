@@ -1,0 +1,12 @@
+[
+  {
+    "location": "Abira, Japan",
+    "latitude": 42.73,
+    "longitude": 141.9,
+    "image_source": "NASA Earth Observatory \u00b7 Landsat 8 \u00b7 Earthquake-triggered slides. Seasonal differences can affect change scores.",
+    "report_source": "Prepared summary of NASA Earth Observatory \u00b7 https://science.nasa.gov/earth/earth-observatory/landslides-in-hokkaido-92832/",
+    "report": "An earthquake triggered widespread landslides in southern Hokkaido. Mud and debris covered slopes east of Abira.",
+    "before_image_path": "assets/scenes/hokkaido_before.jpg",
+    "image_path": "assets/scenes/hokkaido_after.jpg"
+  }
+]

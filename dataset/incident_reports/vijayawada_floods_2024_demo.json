@@ -1,0 +1,52 @@
+[
+  {
+    "location": "Jakkampudi",
+    "latitude": 16.5300,
+    "longitude": 80.6200,
+    "image_source": "CodeNova \u2022 simulated overhead diagram (Vijayawada demo)",
+    "report_source": "AP SDMA demo \u2022 September 2024 flood records",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/water.png",
+    "report": "Jakkampudi colony flooded. Residents evacuated to relief camps. Water level reached 4-5 feet in ground-floor homes. Essential services disrupted. Medical teams deployed. People trapped requiring urgent rescue."
+  },
+  {
+    "location": "Nunna Village",
+    "latitude": 16.5500,
+    "longitude": 80.6700,
+    "image_source": "CodeNova \u2022 simulated overhead diagram (Vijayawada demo)",
+    "report_source": "AP SDMA demo \u2022 September 2024 flood records",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/water.png",
+    "report": "National Highway 16 blocked near Nunna due to flooding. Villages cut off. Supply chain disrupted. Food and water airlifted to stranded communities."
+  },
+  {
+    "location": "Vijayawada Central",
+    "latitude": 16.5062,
+    "longitude": 80.6480,
+    "image_source": "CodeNova \u2022 simulated overhead diagram (Vijayawada demo)",
+    "report_source": "AP SDMA demo \u2022 September 2024 flood records",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/pool.png",
+    "report": "Water entering ground-floor shops and offices near bus stand. Market district flooded. Banks and hospitals on alert. No casualties reported yet."
+  },
+  {
+    "location": "Krishnalanka",
+    "latitude": 16.4950,
+    "longitude": 80.6600,
+    "image_source": "CodeNova \u2022 simulated overhead diagram (Vijayawada demo)",
+    "report_source": "AP SDMA demo \u2022 September 2024 flood records",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/water.png",
+    "report": "Krishnalanka island area severely flooded. Families stranded on rooftops awaiting evacuation. Boat rescue operations ongoing. Urgent medical supplies needed."
+  },
+  {
+    "location": "Ibrahimpatnam",
+    "latitude": 16.4800,
+    "longitude": 80.6900,
+    "image_source": "CodeNova \u2022 simulated overhead diagram (Vijayawada demo)",
+    "report_source": "AP SDMA demo \u2022 September 2024 flood records",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/clear.png",
+    "report": "Ibrahimpatnam roads clear as of morning. Some agricultural fields flooded. No structural damage reported. Monitoring ongoing."
+  }
+]

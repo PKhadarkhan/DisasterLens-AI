@@ -1,0 +1,8 @@
+name,type,scenario,source,url,date,notes
+pakistan_before.jpg,satellite_image,pakistan_floods,NASA Earth Observatory / USGS Landsat 8,https://science.nasa.gov/earth/earth-observatory/devastating-floods-in-pakistan-150279/,2022-08-04,Real imagery – OLI on Landsat 8
+pakistan_after.jpg,satellite_image,pakistan_floods,NASA Earth Observatory / USGS Landsat 9,https://science.nasa.gov/earth/earth-observatory/devastating-floods-in-pakistan-150279/,2022-08-28,Real imagery – OLI2 on Landsat 9
+vijayawada_floods.json,incident_reports,vijayawada_floods,AP SDMA / NDMA India (Demo),https://apsdma.ap.gov.in/,2024-09-01,Demo data – clearly labelled as demonstration
+pakistan_floods.json,incident_reports,pakistan_floods,NDMA Pakistan (Demo),https://www.ndma.gov.pk/,2022-08-28,Demo data – clearly labelled as demonstration
+cyclone.json,scenario,cyclone,CodeNova synthetic,internal,,Fully simulated scenario for Visakhapatnam area
+flood.json,scenario,flood,CodeNova synthetic,internal,,Fully simulated scenario for Visakhapatnam area
+landslide.json,scenario,landslide,CodeNova synthetic,internal,,Fully simulated scenario for Visakhapatnam area

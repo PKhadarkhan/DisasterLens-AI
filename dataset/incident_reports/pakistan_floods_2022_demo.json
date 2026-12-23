@@ -1,0 +1,42 @@
+[
+  {
+    "location": "Sindh Province (Before Aug 4)",
+    "latitude": 26.5,
+    "longitude": 68.5,
+    "image_source": "NASA Earth Observatory \u2022 OLI on Landsat 8 \u2022 2022-08-04",
+    "report_source": "Historical record \u2022 2022 Pakistan floods",
+    "before_image_path": "assets/scenes/pakistan_before.jpg",
+    "image_path": "assets/scenes/pakistan_after.jpg",
+    "report": "Catastrophic monsoon flooding across Sindh and Balochistan. Hundreds of thousands displaced. Major roads and bridges destroyed. Villages cut off. Urgent rescue operations required. People trapped on rooftops awaiting evacuation."
+  },
+  {
+    "location": "Balochistan Region",
+    "latitude": 29.0,
+    "longitude": 67.5,
+    "image_source": "NASA Earth Observatory \u2022 OLI2 on Landsat 9 \u2022 2022-08-28",
+    "report_source": "Historical record \u2022 2022 Pakistan floods",
+    "before_image_path": "assets/scenes/pakistan_before.jpg",
+    "image_path": "assets/scenes/pakistan_after.jpg",
+    "report": "Severe flooding reported across agricultural areas. Crops destroyed. Livestock lost. Transport links severed. Communities isolated with no access to clean water or medical care."
+  },
+  {
+    "location": "Sukkur District",
+    "latitude": 27.7,
+    "longitude": 68.9,
+    "image_source": "NASA Earth Observatory \u2022 OLI on Landsat 8 \u2022 2022-08-04",
+    "report_source": "Historical record \u2022 2022 Pakistan floods",
+    "before_image_path": "assets/scenes/pakistan_before.jpg",
+    "image_path": "assets/scenes/pakistan_after.jpg",
+    "report": "Sukkur barrage under strain. River levels critically high. Emergency teams deployed. Downstream communities on evacuation alert."
+  },
+  {
+    "location": "Jacobabad Area",
+    "latitude": 28.3,
+    "longitude": 68.4,
+    "image_source": "NASA Earth Observatory \u2022 OLI on Landsat 8 \u2022 2022-08-04",
+    "report_source": "Historical record \u2022 2022 Pakistan floods",
+    "before_image_path": "assets/scenes/pakistan_before.jpg",
+    "image_path": "assets/scenes/pakistan_after.jpg",
+    "report": "Town partially inundated. Market district flooded. Schools and health facilities closed. Residents moved to higher ground."
+  }
+]

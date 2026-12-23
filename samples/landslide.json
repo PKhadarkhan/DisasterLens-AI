@@ -1,0 +1,52 @@
+[
+  {
+    "location": "Simhachalam",
+    "latitude": 17.7664,
+    "longitude": 83.2506,
+    "image_source": "CodeNova \u2022 simulated overhead diagram",
+    "report_source": "CodeNova \u2022 scripted incident report",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/slide.png",
+    "report": "A slope has collapsed across the hill road. Residents above the bend are cut off."
+  },
+  {
+    "location": "Madhurawada",
+    "latitude": 17.8285,
+    "longitude": 83.351,
+    "image_source": "CodeNova \u2022 simulated overhead diagram",
+    "report_source": "CodeNova \u2022 scripted incident report",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/slide.png",
+    "report": "A rockfall has blocked one lane of the hillside road."
+  },
+  {
+    "location": "Rushikonda",
+    "latitude": 17.7814,
+    "longitude": 83.385,
+    "image_source": "CodeNova \u2022 simulated overhead diagram",
+    "report_source": "CodeNova \u2022 scripted incident report",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/slide.png",
+    "report": "The coastal route is open with only loose stones along the edge."
+  },
+  {
+    "location": "Bheemili",
+    "latitude": 17.8906,
+    "longitude": 83.45,
+    "image_source": "CodeNova \u2022 simulated overhead diagram",
+    "report_source": null,
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/debris.png",
+    "report": null
+  },
+  {
+    "location": "Gajuwaka",
+    "latitude": 17.6868,
+    "longitude": 83.207,
+    "image_source": "CodeNova \u2022 simulated overhead diagram",
+    "report_source": "CodeNova \u2022 scripted incident report",
+    "before_image_path": "assets/scenes/before.png",
+    "image_path": "assets/scenes/clear.png",
+    "report": "A few loose stones by the boundary wall. Both lanes are open."
+  }
+]

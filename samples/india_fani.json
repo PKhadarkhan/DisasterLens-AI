@@ -1,0 +1,12 @@
+[
+  {
+    "location": "Bhubaneswar, India",
+    "latitude": 20.296,
+    "longitude": 85.825,
+    "image_source": "NASA Earth Observatory \u00b7 VIIRS Black Marble \u00b7 Nighttime lighting changes, not a direct measure of damage",
+    "report_source": "Prepared summary of NASA Earth Observatory \u00b7 https://science.nasa.gov/earth/earth-observatory/lights-out-after-cyclone-fani-145017/",
+    "report": "Cyclone Fani damaged electricity infrastructure in Odisha. Widespread power outages affected Bhubaneswar after the storm.",
+    "before_image_path": "assets/scenes/fani_before.jpg",
+    "image_path": "assets/scenes/fani_after.jpg"
+  }
+]

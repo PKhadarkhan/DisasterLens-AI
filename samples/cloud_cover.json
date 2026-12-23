@@ -1,0 +1,182 @@
+[
+  {
+    "location": "Z01 \u00b7 Harbor North Pier",
+    "latitude": 17.7065,
+    "longitude": 83.172,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 port_control, coast_guard",
+    "report": "Harbor North Pier cranes collapsed onto berth 4, workers trapped under rubble awaiting rescue cranes.\nMedical SOS confirmed by coast guard medic, multiple injured dock crew.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z01_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z01_pre.png"
+  },
+  {
+    "location": "Z02 \u00b7 Backwater North",
+    "latitude": 17.7065,
+    "longitude": 83.192,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 official_ndrf, volunteer_team",
+    "report": "Severe flooding persists in Backwater North despite cloud cover blocking satellite pass; waist-deep water in houses.\nDisplaced residents asking for dry shelter and water packets.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z02_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z02_pre.png"
+  },
+  {
+    "location": "Z03 \u00b7 North Canal Ward",
+    "latitude": 17.7065,
+    "longitude": 83.212,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 municipal_alert, citizen_report",
+    "report": "Moderate wind damage and fallen trees in North Canal Ward, crews clearing debris.\nPower outage on two residential lanes.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z03_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z03_pre.png"
+  },
+  {
+    "location": "Z04 \u00b7 Civic Core",
+    "latitude": 17.7065,
+    "longitude": 83.232,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 police_beat, citizen_report",
+    "report": "Civic Core open and mostly intact, normal road traffic restored.\nNo severe damage reported near main offices.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z04_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z04_pre.png"
+  },
+  {
+    "location": "Z05 \u00b7 Tech Park North",
+    "latitude": 17.7065,
+    "longitude": 83.252,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 facility_ops, citizen_report",
+    "report": "Tech Park North undamaged and dry, all systems nominal.\nClear dry streets across campus.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z05_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z05_pre.png"
+  },
+  {
+    "location": "Z06 \u00b7 East Ridge Heights",
+    "latitude": 17.7065,
+    "longitude": 83.272,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 municipal_alert, citizen_report",
+    "report": "East Ridge Heights intact with zero injuries and steady power.\nAll clear from ridge watch post.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z06_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z06_pre.png"
+  },
+  {
+    "location": "Z07 \u00b7 Hospital Corridor",
+    "latitude": 17.6875,
+    "longitude": 83.172,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 hospital_director, official_ndrf",
+    "report": "URGENT MEDICAL SOS: Hospital Corridor wing damaged and flooded, trapped patients need oxygen and emergency transfer.\nDense storm clouds blocking drone feed; ground triage confirms critical casualties.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z07_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z07_pre.png"
+  },
+  {
+    "location": "Z08 \u00b7 Central Bridge",
+    "latitude": 17.6875,
+    "longitude": 83.192,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 traffic_police, fire_rescue",
+    "report": "Central Bridge span collapsed and road cut off, heavy structural debris blocking hospital access.\nRescue unit diverting via south bypass due to impassable bridge.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z08_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z08_pre.png"
+  },
+  {
+    "location": "Z09 \u00b7 Railway Junction",
+    "latitude": 17.6875,
+    "longitude": 83.212,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 rail_control, citizen_report",
+    "report": "Railway Junction experiencing localized power outage and fallen overhead wire, minor structural damage.\nNo trapped passengers, repair crew inspecting tracks.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z09_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z09_pre.png"
+  },
+  {
+    "location": "Z10 \u00b7 Old Wharf District",
+    "latitude": 17.6875,
+    "longitude": 83.232,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 fire_rescue, volunteer_team",
+    "report": "Old Wharf District warehouse roof collapsed, debris blocking road with trapped residents needing rescue.\nInjured civilians pulled from outer wall, ambulance en route.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z10_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z10_pre.png"
+  },
+  {
+    "location": "Z11 \u00b7 Market Ward",
+    "latitude": 17.6875,
+    "longitude": 83.252,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 municipal_alert, citizen_report",
+    "report": "Market Ward clear and intact, minimal cleanup completed and shops reopening.\nDry roads and normal conditions reported.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z11_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z11_pre.png"
+  },
+  {
+    "location": "Z12 \u00b7 Suburb East",
+    "latitude": 17.6875,
+    "longitude": 83.272,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 police_beat, citizen_report",
+    "report": "Suburb East buildings undamaged, calm overcast skies.\nAll clear, no flooding or outage.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z12_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z12_pre.png"
+  },
+  {
+    "location": "Z13 \u00b7 Lighthouse Point",
+    "latitude": 17.6685,
+    "longitude": 83.172,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 coast_guard, citizen_report",
+    "report": "Lighthouse Point safe under thick cloud deck; seawall intact and dry roads clear.\nNo damage observed despite low visibility overhead.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z13_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z13_pre.png"
+  },
+  {
+    "location": "Z14 \u00b7 Shipyard South",
+    "latitude": 17.6685,
+    "longitude": 83.192,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 port_control, volunteer_team",
+    "report": "Shipyard South quay submerged under muddy surge water, cranes idle.\nPower outage affecting pump shed.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z14_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z14_pre.png"
+  },
+  {
+    "location": "Z15 \u00b7 Low-Lying Flats",
+    "latitude": 17.6685,
+    "longitude": 83.212,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 official_ndrf, fire_rescue",
+    "report": "Low-Lying Flats severely flooded under heavy cloud cover, residents trapped on rooftops sending SOS.\nChest-deep muddy water blocking rescue trucks, boats urgently needed.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z15_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z15_pre.png"
+  },
+  {
+    "location": "Z16 \u00b7 University Hill",
+    "latitude": 17.6685,
+    "longitude": 83.232,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 facility_ops, citizen_report",
+    "report": "University Hill completely clear and intact, serving as shelter point.\nZero damage and steady power supply.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z16_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z16_pre.png"
+  },
+  {
+    "location": "Z17 \u00b7 South Link Bridge",
+    "latitude": 17.6685,
+    "longitude": 83.252,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 traffic_police, citizen_report",
+    "report": "South Link Bridge open with minor fallen tree branches and debris along guardrails.\nModerate wind damage to nearby signage.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z17_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z17_pre.png"
+  },
+  {
+    "location": "Z18 \u00b7 Greenbelt Terrace",
+    "latitude": 17.6685,
+    "longitude": 83.272,
+    "image_source": "Imported synthetic overhead tiles \u00b7 cloud_obscured_aftermath",
+    "report_source": "Scripted sources \u00b7 municipal_alert, citizen_report",
+    "report": "Greenbelt Terrace undamaged, clear roads and normal terrain.\nNo crisis calls received.",
+    "image_path": "samples/tiles/cloud_obscured_aftermath_Z18_post.png",
+    "before_image_path": "samples/tiles/cloud_obscured_aftermath_Z18_pre.png"
+  }
+]

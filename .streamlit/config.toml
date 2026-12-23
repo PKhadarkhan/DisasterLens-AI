@@ -1,0 +1,17 @@
+[server]
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#31D6BD"
+backgroundColor = "#090F1C"
+secondaryBackgroundColor = "#121D2E"
+textColor = "#E9F0FA"
+font = "sans serif"

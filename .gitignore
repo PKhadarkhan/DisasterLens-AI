@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment & Secrets
+.env
+
+# Runtime artifacts
+data/disasterlens.db
+data/heatmaps/*.png
+data/satellite_cache/
+data/isro_reference/
+data/incidents.sqlite3
+runs.sqlite3
+*.log
+DisasterLens_Dataset.zip
+
+# OS
+.DS_Store
+Thumbs.db
