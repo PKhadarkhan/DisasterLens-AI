@@ -584,6 +584,120 @@ def nasa_pair(rows, sid):
                "Regional observations. Reports are prepared summaries. Scores are unverified.")
 
 
+_NASA_PAIR_PATHS = (
+    ("india_fani", "assets/scenes/fani_before.jpg", "assets/scenes/fani_after.jpg"),
+    ("japan_hokkaido", "assets/scenes/hokkaido_before.jpg", "assets/scenes/hokkaido_after.jpg"),
+    ("pakistan_floods", "assets/scenes/pakistan_before.jpg", "assets/scenes/pakistan_after.jpg"),
+)
+
+
+def _cached_gibs_pairs():
+    """Return matching cached NASA GIBS before/after PNG pairs on disk."""
+    import re
+    from engine.satellite import CACHE_DIR
+    pat = re.compile(r"^geo2_(.+)_(\d{4}-\d{2}-\d{2})_(\d+_\d+_\d+_\d+x\d+)\.png$")
+    groups = {}
+    if CACHE_DIR.is_dir():
+        for path in sorted(CACHE_DIR.glob("geo2_*.png")):
+            m = pat.match(path.name)
+            if m:
+                groups.setdefault((m.group(1), m.group(3)), []).append((m.group(2), path))
+    pairs = []
+    for (layer, grid), items in sorted(groups.items()):
+        items.sort()
+        if len(items) >= 2:
+            (d1, p1), (d2, p2) = items[0], items[-1]
+            if d1 < d2:
+                pairs.append((f"{layer} · {d1} → {d2}", layer, grid, d1, d2, p1, p2))
+    return pairs
+
+
+def _load_nasa_to_state(sid, state):
+    _, before_rel, after_rel = next(p for p in _NASA_PAIR_PATHS if p[0] == sid)
+    label, _, lat, lon, bd, ad, _, sensor, _ = CASES[sid]
+    imgs = []
+    for rel in (before_rel, after_rel):
+        path = local_path(rel)
+        with _PIL.open(path) as im:
+            im = im.convert("RGB")
+            im.thumbnail((1600, 1600))
+            imgs.append(im.copy())
+    state.sat_before, state.sat_after = imgs
+    state.sat_meta = {
+        "before_source": f"NASA Earth Observatory ({label})",
+        "after_source": f"NASA Earth Observatory ({label})",
+        "before_date": bd, "after_date": ad,
+        "before_grid": (lat, lon, sensor), "after_grid": (lat, lon, sensor),
+    }
+
+
+def _load_cached_gibs_to_state(pair, state):
+    _, layer, grid, d1, d2, p1, p2 = pair
+    imgs = []
+    for p in (p1, p2):
+        with _PIL.open(p) as im:
+            imgs.append(im.convert("RGB").copy())
+    state.sat_before, state.sat_after = imgs
+    state.sat_meta = {
+        "before_source": "NASA GIBS (cached)", "after_source": "NASA GIBS (cached)",
+        "before_date": d1, "after_date": d2,
+        "before_grid": (layer, grid), "after_grid": (layer, grid),
+    }
+
+
+def _clear_sat_state(state):
+    state.sat_before = state.sat_after = None
+    state.sat_meta = {}
+
+
+def _nasa_download(path, label, key):
+    file_path = local_path(path)
+    if file_path and file_path.is_file():
+        st.download_button(label, file_path.read_bytes(), file_name=file_path.name,
+                           mime="image/jpeg", icon=":material/download:",
+                           on_click="ignore", key=key)
+
+
+def nasa_gallery(active_scenario=None):
+    """Display and download all bundled NASA Earth Observatory & cached regional pairs."""
+    hudhud = (
+        "satellite_images/before/visakhapatnam_hudhud_before_2014-10-05.jpg",
+        "satellite_images/after/visakhapatnam_hudhud_after_2014-10-16.jpg",
+    )
+    has_hudhud = all((local_path(p) and local_path(p).is_file()) for p in hudhud)
+    tab_labels = [CASES[sid][0] for sid, _, _ in _NASA_PAIR_PATHS]
+    if has_hudhud:
+        tab_labels.append("Visakhapatnam · Hudhud 2014 (GIBS)")
+    with st.expander("All NASA satellite imagery & downloads", expanded=True):
+        tabs = st.tabs(tab_labels)
+        for tab, (sid, before_path, after_path) in zip(tabs, _NASA_PAIR_PATHS):
+            label, place, _, _, bd, ad, _, sensor, _ = CASES[sid]
+            with tab:
+                st.caption(f"{place} · {sensor}")
+                c1, c2 = st.columns(2)
+                with c1:
+                    evidence_picture(before_path, f"Before · {bd}")
+                    _nasa_download(before_path, f"Download Before ({bd})", f"dl_nasa_{sid}_before")
+                with c2:
+                    evidence_picture(after_path, f"After · {ad}")
+                    _nasa_download(after_path, f"Download After ({ad})", f"dl_nasa_{sid}_after")
+                note = " · Active scenario" if sid == active_scenario else ""
+                st.caption(f"[NASA Earth Observatory · source and image credits]({nasa_source(sid)}){note}")
+        if has_hudhud:
+            with tabs[-1]:
+                st.caption(
+                    "Visakhapatnam, India · NASA GIBS MODIS Terra True Color (250m regional imagery) · "
+                    "Scattered clouds and orbital swath edge on the 2014-10-16 frame. Separate from the simulated demo diagrams."
+                )
+                c1, c2 = st.columns(2)
+                with c1:
+                    evidence_picture(hudhud[0], "Before · 2014-10-05")
+                    _nasa_download(hudhud[0], "Download Before (2014-10-05)", "dl_nasa_hudhud_before")
+                with c2:
+                    evidence_picture(hudhud[1], "After · 2014-10-16")
+                    _nasa_download(hudhud[1], "Download After (2014-10-16)", "dl_nasa_hudhud_after")
+
+
 def _read_upload(file):
     from PIL import Image
     if file is None:
@@ -634,6 +748,7 @@ def satellite_intel(rows, state):
         nasa_pair(rows, state.scenario)
         case = CASES[state.scenario]
         lat, lon, date = case[2], case[3], case[5]
+    nasa_gallery(state.scenario)
     if not st.checkbox("Explore other dates or upload a separate pair", key="custom_"+state.scenario):
         return
 
@@ -770,6 +885,95 @@ def satellite_intel(rows, state):
 # INCIDENT REPORTS PAGE
 # ═══════════════════════════════════════════════════════════════════════════════
 
+_REPORT_TYPE_HINTS = {
+    "Floods": (
+        "Water intrusion or inundation reported — verify road depth and drainage status",
+        "Floodwater impact reported near residential or market areas — confirm evacuation routes",
+        "High water levels noted — inspect bridges, utilities and local shelter access",
+    ),
+    "Cyclone": (
+        "High-wind or storm impact reported — inspect roofs, power lines and fallen trees",
+        "Storm disruption reported — verify blocked exits, coastal access and utility outages",
+        "Strong winds reported — confirm shelter readiness, comms and emergency route clearance",
+    ),
+    "Earthquake": (
+        "Ground shaking reported — check buildings, cracks and structural stability",
+        "Seismic impact reported — inspect bridges, power/gas lines and access corridors",
+        "Tremor effects reported — confirm safe assembly points and medical facility status",
+    ),
+    "Landslide": (
+        "Slope instability or debris reported — inspect blocked roads and retaining walls",
+        "Mud and rockfall risk noted — verify hillside settlements and evacuation clearance",
+        "Landslide movement reported — check drainage channels, power poles and detour routes",
+    ),
+    "Wildfire": (
+        "Smoke or fire activity reported — check visibility, air quality and perimeter distance",
+        "Heat or ember risk noted — verify dry vegetation buffers and access roads",
+        "Fire disruption reported — confirm local shelter status and utility shutoffs",
+    ),
+    "Other": (
+        "Incident reported — verify site conditions, access routes and local impact",
+        "Disruption noted — confirm affected area, safety status and responder needs",
+        "Field event logged — replace with verified observations and source confirmation",
+    ),
+}
+_DRAFT_ANGLES = ("Field assessment", "Access check", "Shelter check")
+
+
+def _draft_report_summary(title, location, report_date, disaster, variant=0):
+    hints = _REPORT_TYPE_HINTS.get(disaster, _REPORT_TYPE_HINTS["Other"])
+    hint = hints[variant % len(hints)]
+    return (
+        f"[Draft auto-filled] {disaster} report '{title}' for {location} on {report_date}. "
+        f"{hint}. Replace with verified field observations before operational use."
+    )
+
+
+def _autofill_manual_report(rows, state):
+    from datetime import date as _date
+    candidates = [r for r in rows if r.get("report")] or list(rows)
+    idx = st.session_state.get("mr_autofill_idx", 0)
+    st.session_state["mr_autofill_idx"] = idx + 1
+    sample = candidates[idx % len(candidates)] if candidates else {}
+    cycle = idx // max(1, len(candidates))
+    sid = state.scenario
+    dtype = (
+        "Cyclone" if sid in ("cyclone", "port_cyclone", "india_fani")
+        else "Landslide" if sid in ("landslide", "japan_hokkaido")
+        else "Floods" if sid in ("flood", "flash_flood", "vijayawada_floods", "pakistan_floods")
+        else "Other"
+    )
+    if sid in CASES:
+        report_date = _date.fromisoformat(CASES[sid][5])
+        url = nasa_source(sid)
+    else:
+        stamp = (sample.get("assessment_timestamp") or "")[:10]
+        try:
+            report_date = _date.fromisoformat(stamp)
+        except ValueError:
+            report_date = _date.today()
+        url = ""
+    loc = sample.get("location") or "Visakhapatnam"
+    if cycle == 0 and (sample.get("report") or "").strip():
+        title_text = f"{dtype} report · {loc}"
+        summary_text = sample["report"].strip()
+    else:
+        angle = _DRAFT_ANGLES[idx % len(_DRAFT_ANGLES)]
+        title_text = f"{dtype} report · {loc} ({angle})"
+        summary_text = _draft_report_summary(title_text, loc, report_date, dtype, variant=idx)
+    st.session_state["mr_title"] = title_text
+    st.session_state["mr_location"] = loc
+    st.session_state["mr_date"] = report_date
+    st.session_state["mr_dtype"] = dtype
+    st.session_state["mr_summary"] = summary_text[:2000]
+    st.session_state["mr_url"] = url
+
+
+def _clear_manual_report():
+    for key in ("mr_title", "mr_location", "mr_summary", "mr_url"):
+        st.session_state[key] = ""
+
+
 def incident_reports_page(rows, state):
     """Incident Reports: NASA EONET, ReliefWeb, demo data, manual entry."""
     st.subheader("Incident Report Collection")
@@ -823,16 +1027,29 @@ def incident_reports_page(rows, state):
 
     with tab3:
         st.markdown("**Add a report manually**")
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.button("Auto-fill from scenario", icon=":material/auto_fix_high:",
+                      key="mr_autofill_btn", on_click=_autofill_manual_report, args=(rows, state))
+            st.button("Clear form", icon=":material/clear:",
+                      key="mr_clear_btn", on_click=_clear_manual_report)
         with st.form("manual_report_form"):
-            mr_title    = st.text_input("Title", placeholder="e.g. Flooding in Sector 4")
-            mr_location = st.text_input("Location", placeholder="e.g. Vijayawada, AP")
+            mr_title    = st.text_input("Title", placeholder="e.g. Flooding in Sector 4", key="mr_title")
+            mr_location = st.text_input("Location", placeholder="e.g. Vijayawada, AP", key="mr_location")
             mr_date     = st.date_input("Date", key="mr_date")
             mr_disaster = st.selectbox("Type", ["Floods","Cyclone","Earthquake","Landslide","Wildfire","Other"], key="mr_dtype")
-            mr_summary  = st.text_area("Summary / description", max_chars=2000)
-            mr_url      = st.text_input("Source URL (optional)")
+            mr_summary  = st.text_area("Summary / description", max_chars=2000, key="mr_summary",
+                                       placeholder="Leave blank to auto-fill a draft summary on submit.")
+            auto_fill_summary = st.checkbox("Auto-fill summary if left blank", value=True, key="mr_autofill_summary")
+            mr_url      = st.text_input("Source URL (optional)", key="mr_url")
             submitted   = st.form_submit_button("Add Report", type="primary")
         if submitted:
             mr_title, mr_summary, mr_location, mr_url = (v.strip() for v in (mr_title, mr_summary, mr_location, mr_url))
+            auto_filled = False
+            if not mr_summary and auto_fill_summary and mr_title and mr_location and mr_date:
+                variant = st.session_state.get("mr_draft_idx", 0)
+                st.session_state["mr_draft_idx"] = variant + 1
+                mr_summary = _draft_report_summary(mr_title, mr_location, mr_date, mr_disaster, variant=variant)
+                auto_filled = True
             if not (mr_title and mr_summary and mr_location and mr_date):
                 st.warning("Enter a title, location, date and summary.")
             elif mr_url and not safe_link(mr_url):
@@ -843,6 +1060,8 @@ def incident_reports_page(rows, state):
                 try:
                     if save_reports([report]):
                         state.incident_reports = [report] + state.incident_reports
+                        if auto_filled:
+                            st.info("Summary was auto-filled as a draft template.")
                         st.success("Report added.")
                     else:
                         st.warning("A manual report with this title and date already exists.")
@@ -1268,10 +1487,30 @@ def image_analysis_page(rows, state):
         before_img = state.sat_before
         after_img  = state.sat_after
         src_note = state.sat_meta.get("before_source", "NASA GIBS")
-        if before_img and after_img and not _valid_pair(state.sat_meta):
-            return
-        if not before_img or not after_img:
-            st.info("No GIBS images loaded. Use Satellite Intelligence page to fetch images first.")
+        if before_img and after_img:
+            if not _valid_pair(state.sat_meta):
+                return
+            with st.container(horizontal=True, vertical_alignment="center"):
+                st.caption(f"Loaded: {src_note} · {state.sat_meta.get('before_date','')} → {state.sat_meta.get('after_date','')}")
+                st.button("Clear / switch NASA pair", key="ia_clear_sat", on_click=_clear_sat_state, args=(state,))
+        else:
+            st.info("No NASA GIBS images are loaded in this session yet. Load a bundled NASA Earth Observatory pair "
+                    "or cached GIBS pair below, or fetch new dates in Satellite Intelligence.")
+            nasa_ids = [sid for sid, _, _ in _NASA_PAIR_PATHS]
+            pick_nasa = st.selectbox("Bundled NASA Earth Observatory pair", nasa_ids,
+                                     format_func=lambda sid: CASES[sid][0], key="ia_nasa_pick")
+            cached_pairs = _cached_gibs_pairs()
+            with st.container(horizontal=True, vertical_alignment="center"):
+                st.button("Load NASA pair", type="primary", key="ia_load_nasa",
+                          on_click=_load_nasa_to_state, args=(pick_nasa, state))
+                st.button("Open Satellite Intelligence", key="ia_open_sat",
+                          on_click=navigate, args=("Satellite Intelligence",))
+            if cached_pairs:
+                pick_gibs = st.selectbox("Cached NASA GIBS pair (on disk)", range(len(cached_pairs)),
+                                         format_func=lambda i: cached_pairs[i][0], key="ia_gibs_pick")
+                st.caption("Note: cached regional MODIS imagery can include heavy cloud cover or orbital swath gaps.")
+                st.button("Load cached GIBS pair", key="ia_load_gibs",
+                          on_click=_load_cached_gibs_to_state, args=(cached_pairs[pick_gibs], state))
 
     else:  # Manual upload
         uc1, uc2 = st.columns(2)
